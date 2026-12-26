@@ -30,6 +30,116 @@ if (menuToggle && siteNav) {
   });
 }
 
+// Active Nav Highlight (ScrollSpy)
+const navLinks = [...document.querySelectorAll(".site-nav a[href^='#']")];
+const spySections = navLinks
+  .map((link) => document.querySelector(link.getAttribute("href")))
+  .filter(Boolean);
+
+if (navLinks.length && spySections.length && "IntersectionObserver" in window) {
+  const setActiveNav = (id) => {
+    navLinks.forEach((link) => {
+      const active = link.getAttribute("href") === `#${id}`;
+      link.classList.toggle("is-active", active);
+      if (active) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible.length) {
+        setActiveNav(visible[0].target.id);
+      }
+    },
+    { rootMargin: "-25% 0px -60% 0px", threshold: 0 }
+  );
+
+  spySections.forEach((section) => observer.observe(section));
+}
+
+// Interactive Accordions (#standards & #faq)
+document.querySelectorAll(".accordion").forEach((group) => {
+  const triggers = [...group.querySelectorAll(".accordion-trigger")];
+  triggers.forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const expanded = trigger.getAttribute("aria-expanded") === "true";
+      const panelId = trigger.getAttribute("aria-controls");
+      const panel = panelId ? document.getElementById(panelId) : null;
+      trigger.setAttribute("aria-expanded", String(!expanded));
+      if (panel) panel.hidden = expanded;
+    });
+  });
+});
+
+// Pre-fill #area-type and focus #contact-name when clicking an area card CTA
+const areaSelect = document.querySelector("#area-type");
+const contactNameInput = document.querySelector("#contact-name");
+const contactSection = document.querySelector("#contact");
+
+document.querySelectorAll("[data-select-area]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const value = btn.getAttribute("data-select-area");
+    if (areaSelect && value) {
+      areaSelect.value = value;
+      setFieldError(areaSelect, "");
+    }
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    if (contactNameInput) {
+      window.setTimeout(() => contactNameInput.focus({ preventScroll: true }), 450);
+    }
+  });
+});
+
+// Copy-to-Clipboard with textarea fallback
+document.querySelectorAll("[data-copy]").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const text = btn.getAttribute("data-copy") || "";
+    const feedback = btn.parentElement?.querySelector(".copy-feedback");
+    let ok = false;
+
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch {
+      ok = false;
+    }
+
+    if (!ok) {
+      try {
+        const helper = document.createElement("textarea");
+        helper.value = text;
+        helper.setAttribute("readonly", "");
+        helper.style.position = "fixed";
+        helper.style.opacity = "0";
+        document.body.appendChild(helper);
+        helper.select();
+        ok = document.execCommand("copy");
+        document.body.removeChild(helper);
+      } catch {
+        ok = false;
+      }
+    }
+
+    if (feedback) {
+      feedback.textContent = ok ? "คัดลอกแล้ว" : "คัดลอกไม่สำเร็จ กรุณาคัดลอกด้วยตนเอง";
+      window.setTimeout(() => {
+        feedback.textContent = "";
+      }, 2400);
+    }
+  });
+});
+
 // Accessible native dialog for pending LINE Official link
 const lineDialog = document.querySelector("#line-dialog");
 if (lineDialog) {
@@ -58,6 +168,7 @@ const statusBox = document.querySelector("#form-status");
 const submitBtn = document.querySelector("#submit-btn");
 
 function setFieldError(field, message) {
+  if (!field) return;
   const errorEl = document.querySelector(`#error-${field.name}`);
   if (message) {
     field.setAttribute("aria-invalid", "true");
@@ -77,40 +188,53 @@ function escapeHtml(text) {
 if (form && statusBox && submitBtn) {
   const nameInput = form.elements.name;
   const channelInput = form.elements.channel;
+  const topicInput = form.elements.topic;
   const areaInput = form.elements.areaType;
   const detailsInput = form.elements.details;
+  const pdpaInput = form.elements.pdpaConsent;
 
   const validate = () => {
     let valid = true;
-    const nameVal = nameInput.value.trim();
-    const channelVal = channelInput.value.trim();
-    const areaVal = areaInput.value.trim();
 
-    if (nameVal.length < 2) {
+    if (nameInput.value.trim().length < 2) {
       setFieldError(nameInput, "กรุณากรอกชื่อผู้ติดต่อ");
       valid = false;
     } else {
       setFieldError(nameInput, "");
     }
 
-    if (channelVal.length < 4) {
+    if (channelInput.value.trim().length < 4) {
       setFieldError(channelInput, "กรุณากรอกเบอร์โทรศัพท์ หรือ LINE ID สำหรับติดต่อกลับ");
       valid = false;
     } else {
       setFieldError(channelInput, "");
     }
 
-    if (!areaVal) {
+    if (!topicInput.value.trim()) {
+      setFieldError(topicInput, "กรุณาเลือกเรื่องที่ต้องการติดต่อ");
+      valid = false;
+    } else {
+      setFieldError(topicInput, "");
+    }
+
+    if (!areaInput.value.trim()) {
       setFieldError(areaInput, "กรุณาเลือกประเภทพื้นที่");
       valid = false;
     } else {
       setFieldError(areaInput, "");
     }
 
+    if (!pdpaInput.checked) {
+      setFieldError(pdpaInput, "กรุณายืนยันการยินยอมให้ใช้ข้อมูลส่วนบุคคลเพื่อการติดต่อกลับ");
+      valid = false;
+    } else {
+      setFieldError(pdpaInput, "");
+    }
+
     return valid;
   };
 
-  [nameInput, channelInput, areaInput].forEach((field) => {
+  [nameInput, channelInput, topicInput, areaInput, pdpaInput].forEach((field) => {
     field.addEventListener("input", () => setFieldError(field, ""));
     field.addEventListener("change", () => setFieldError(field, ""));
   });
@@ -129,30 +253,38 @@ if (form && statusBox && submitBtn) {
     const payload = {
       name: nameInput.value.trim(),
       channel: channelInput.value.trim(),
+      topic: topicInput.value.trim(),
       areaType: areaInput.value.trim(),
       details: detailsInput.value.trim() || "-",
+      pdpaConsent: pdpaInput.checked,
       submittedAt: new Date().toISOString(),
     };
 
+    const pdpaText = payload.pdpaConsent ? "ยินยอมแล้ว" : "ยังไม่ยินยอม";
+
     if (!FORM_ENDPOINT) {
-      const subject = encodeURIComponent(`สอบถามบริการ รปภ. - ${payload.areaType} (${payload.name})`);
+      const subject = encodeURIComponent(`${payload.topic} - ${payload.areaType} (${payload.name})`);
       const body = encodeURIComponent(
         [
           `ชื่อผู้ติดต่อ: ${payload.name}`,
           `เบอร์โทรศัพท์ / LINE ID: ${payload.channel}`,
+          `เรื่องที่ต้องการติดต่อ: ${payload.topic}`,
           `ประเภทพื้นที่: ${payload.areaType}`,
           `รายละเอียดเพิ่มเติม: ${payload.details}`,
+          `ความยินยอม PDPA: ${pdpaText}`,
         ].join("\n")
       );
 
       statusBox.innerHTML = `
-        <h4>โหมดทดสอบ — ยังไม่ได้เชื่อมต่อระบบรับข้อมูล</h4>
+        <h4>โหมดทดสอบ: ยังไม่ได้เชื่อมต่อระบบรับข้อมูล</h4>
         <p>ยังไม่ได้ตั้งค่า Google Sheets / Apps Script Web App URL ข้อมูลจึงยังไม่ถูกบันทึกเข้าระบบจริง กรุณาส่งต่อทางโทรศัพท์หรืออีเมลด้านล่างแทน</p>
         <div class="form-status-summary">
           <strong>ชื่อผู้ติดต่อ:</strong> ${escapeHtml(payload.name)}<br>
           <strong>ช่องทางติดต่อกลับ:</strong> ${escapeHtml(payload.channel)}<br>
+          <strong>เรื่องที่ต้องการติดต่อ:</strong> ${escapeHtml(payload.topic)}<br>
           <strong>ประเภทพื้นที่:</strong> ${escapeHtml(payload.areaType)}<br>
-          <strong>รายละเอียด:</strong> ${escapeHtml(payload.details)}
+          <strong>รายละเอียด:</strong> ${escapeHtml(payload.details)}<br>
+          <strong>สถานะยินยอม PDPA:</strong> ${pdpaText}
         </div>
         <div class="form-status-actions">
           <a class="btn btn-primary btn-sm" href="tel:${OWNER_PHONE}">โทร 061-931-6183</a>

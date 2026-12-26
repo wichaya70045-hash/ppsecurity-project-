@@ -18,7 +18,9 @@
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="หน้าแรก บริษัทรักษาความปลอดภัย อินเตอร์การ์ด จำกัด">
-        <img class="brand-logo" src="assets/interguard-logo.png" alt="โลโก้ บริษัทรักษาความปลอดภัย อินเตอร์การ์ด จำกัด" width="42" height="42">
+        <span class="brand-logo-badge">
+          <img class="brand-logo" src="assets/interguard-logo.png" alt="โลโก้ บริษัทรักษาความปลอดภัย อินเตอร์การ์ด จำกัด" width="38" height="38">
+        </span>
         <span class="brand-text">
           <strong class="brand-name">อินเตอร์การ์ด</strong>
           <span class="brand-sub">บริษัทรักษาความปลอดภัย จำกัด</span>
@@ -29,20 +31,21 @@
         <ul class="nav-list">
           <li><a href="#about">เกี่ยวกับเรา</a></li>
           <li><a href="#services">บริการของเรา</a></li>
+          <li><a href="#standards">มาตรฐานการดูแล</a></li>
           <li><a href="#areas">พื้นที่ที่ดูแล</a></li>
-          <li><a href="#why-us">จุดเด่น</a></li>
+          <li><a href="#faq">คำถามที่พบบ่อย</a></li>
           <li><a href="#contact">ติดต่อเรา</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-outline btn-sm header-phone" href="tel:0619316183">
+        <a class="btn btn-header-call btn-sm header-phone" href="tel:0619316183">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
           </svg>
           <span>โทร 061-931-6183</span>
         </a>
-        <button class="btn btn-primary btn-sm" type="button" data-open-line>
+        <button class="btn btn-header-line btn-sm" type="button" data-open-line>
           <span>ทัก LINE</span>
         </button>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="เปิดเมนูนำทาง">
@@ -67,26 +70,32 @@
           <p class="hero-sub">บริษัทรักษาความปลอดภัย อินเตอร์การ์ด จำกัด ให้บริการรักษาความปลอดภัยและอำนวยความสะดวกสำหรับบ้านในโครงการ คอนโดมิเนียม หอพัก โรงงาน และบ้านพักอาศัย พร้อมรับการติดต่อประสานงานตลอด 24 ชั่วโมง</p>
 
           <div class="hero-actions">
-            <div class="line-cta-group">
-              <button class="btn btn-primary" type="button" data-open-line>
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-                </svg>
-                <span>ทัก LINE สอบถามบริการ</span>
-              </button>
-              <span class="pending-tag">[รอข้อมูลจากเจ้าของ]</span>
-            </div>
-            <a class="btn btn-outline" href="tel:0619316183">
+            <a class="btn btn-primary" href="tel:0619316183">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
               </svg>
               <span>โทร 061-931-6183 (ติดต่อได้ 24 ชม.)</span>
             </a>
+            <a class="btn btn-outline" href="#contact">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+              <span>กรอกแบบฟอร์มสอบถาม</span>
+            </a>
+            <button class="btn-link-subtle" type="button" data-open-line>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span>ทัก LINE</span>
+            </button>
           </div>
         </div>
 
         <figure class="hero-media">
-          <img src="assets/hero-security-guard.png" alt="เจ้าหน้าที่รักษาความปลอดภัยยืนปฏิบัติหน้าที่บริเวณทางเข้าหมู่บ้านจัดสรร" width="960" height="720" loading="eager">
+          <img src="assets/hero-security-guard.webp" alt="เจ้าหน้าที่รักษาความปลอดภัยยืนปฏิบัติหน้าที่บริเวณทางเข้าหมู่บ้านจัดสรร" width="960" height="720" loading="eager">
           <figcaption class="media-caption">ภาพประกอบชั่วคราว (Mockup): รอภาพถ่ายจริงจากเจ้าของกิจการ</figcaption>
         </figure>
       </div>
@@ -125,16 +134,48 @@
       </div>
     </section>
 
+    <!-- Pain Points & Answers -->
+    <section class="section section-soft" id="pain-points" aria-labelledby="pain-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="pain-title" class="section-title accent-bar">ปัญหาที่หลายพื้นที่กังวล และคำตอบจาก<span class="nowrap">อินเตอร์การ์ด</span></h2>
+          <p class="section-intro">เรามุ่งแก้ปัญหาที่พบบ่อยในการดูแลความปลอดภัย ด้วยมาตรฐานการทำงานจริงที่ตรวจสอบได้ในทุกวัน</p>
+        </div>
+
+        <div class="pain-grid">
+          <article class="pain-card">
+            <h3 class="pain-q">กังวลเรื่องเจ้าหน้าที่เข้างานไม่ตรงเวลาหรือขาดวินัย</h3>
+            <p class="pain-a">เรายึดมั่นเรื่องการเข้างานตรงเวลาและการรักษาวินัยในการปฏิบัติหน้าที่ เพื่อให้การดูแลความปลอดภัยในพื้นที่ดำเนินไปอย่างต่อเนื่องไม่สะดุด</p>
+          </article>
+
+          <article class="pain-card">
+            <h3 class="pain-q">กังวลเรื่องค่าบริการรายเดือนที่สูงเกินงบประมาณ</h3>
+            <p class="pain-a">เสนออัตราค่าบริการรายเดือนที่คุ้มค่ากว่าเมื่อเทียบกับผู้ให้บริการรายอื่น โดยยังคงมาตรฐานคุณภาพการทำงานของเจ้าหน้าที่อย่างครบถ้วน</p>
+          </article>
+
+          <article class="pain-card">
+            <h3 class="pain-q">กังวลเรื่องติดต่อประสานงานยากเมื่อมีเรื่องด่วน</h3>
+            <p class="pain-a">เปิดช่องทางติดต่อและประสานงานได้ตลอด 24 ชั่วโมง สามารถโทรสอบถามหรือแจ้งเรื่องได้ทันทีที่หมายเลข <a class="inline-tel" href="tel:0619316183">061-931-6183</a></p>
+          </article>
+
+          <article class="pain-card">
+            <h3 class="pain-q">กังวลเรื่องความเรียบร้อยและการดูแลลูกบ้านหรือผู้มาติดต่อ</h3>
+            <p class="pain-a">จัดส่งเจ้าหน้าที่ รปภ. ที่มีคุณภาพ ทำงานด้วยความตั้งใจ พร้อมบริการอำนวยความสะดวกให้แก่ลูกบ้านและผู้มาติดต่ออย่างสุภาพและเป็นระเบียบ</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- About Us -->
     <section class="section section-surface" id="about" aria-labelledby="about-title">
       <div class="container about-grid">
         <figure class="about-media">
-          <img src="assets/facility-security-view.png" alt="ป้อมรักษาความปลอดภัยบริเวณทางเข้าคอนโดมิเนียมและโครงการที่อยู่อาศัย" width="960" height="720" loading="lazy">
+          <img src="assets/facility-security-view.webp" alt="ป้อมรักษาความปลอดภัยบริเวณทางเข้าคอนโดมิเนียมและโครงการที่อยู่อาศัย" width="960" height="720" loading="lazy">
           <figcaption class="media-caption">ภาพประกอบชั่วคราว (Mockup): รอภาพถ่ายจริงจากเจ้าของกิจการ</figcaption>
         </figure>
 
         <div class="about-content">
-          <h2 id="about-title" class="section-title">เกี่ยวกับ บริษัทรักษาความปลอดภัย <span class="nowrap">อินเตอร์การ์ด จำกัด</span> <span class="title-en">About Us</span></h2>
+          <h2 id="about-title" class="section-title accent-bar">เกี่ยวกับ บริษัทรักษาความปลอดภัย <span class="nowrap">อินเตอร์การ์ด จำกัด</span></h2>
           <p class="body-text">บริษัทรักษาความปลอดภัย อินเตอร์การ์ด จำกัด จดทะเบียนจัดตั้งเมื่อวันที่ 24 พฤศจิกายน 2555 เพื่อดำเนินกิจการด้านการรักษาความปลอดภัยส่วนบุคคลและดูแลพื้นที่พักอาศัยรวมถึงสถานประกอบการ โดยเติบโตและสืบต่อกิจการบนรากฐานของความซื่อสัตย์ ความรับผิดชอบ และความไว้วางใจในการปฏิบัติหน้าที่</p>
           <p class="body-text">เรามุ่งมั่นจัดส่งเจ้าหน้าที่รักษาความปลอดภัยที่มีคุณภาพ รักษาวินัย เข้างานตรงเวลา และเอาใจใส่การดูแลลูกบ้านพร้อมอำนวยความสะดวกในพื้นที่อย่างเต็มกำลัง ในอัตราค่าบริการรายเดือนที่เหมาะสมและคุ้มค่ากว่า</p>
 
@@ -156,7 +197,7 @@
     <section class="section section-soft" id="services" aria-labelledby="services-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="services-title" class="section-title">บริการหลักของเรา <span class="title-en">Our Services</span></h2>
+          <h2 id="services-title" class="section-title accent-bar">บริการหลักของเรา</h2>
           <p class="section-intro">ดูแลทั้งความปลอดภัยและความสะดวกเรียบร้อยในชีวิตประจำวันของทุกพื้นที่</p>
         </div>
 
@@ -171,7 +212,7 @@
               </span>
               <span class="service-num" aria-hidden="true">01</span>
             </div>
-            <h3 class="card-title">บริการรักษาความปลอดภัยสำหรับลูกบ้านและพื้นที่</h3>
+            <h3 class="card-title card-accent-bar">บริการรักษาความปลอดภัยสำหรับลูกบ้านและพื้นที่</h3>
             <p class="card-text">จัดส่งเจ้าหน้าที่รักษาความปลอดภัยที่มีคุณภาพ ประจำจุดดูแลความสงบเรียบร้อยและความปลอดภัยให้แก่ลูกบ้าน ผู้อยู่อาศัย และพื้นที่สถานประกอบการอย่างต่อเนื่อง</p>
           </article>
 
@@ -187,18 +228,75 @@
               </span>
               <span class="service-num" aria-hidden="true">02</span>
             </div>
-            <h3 class="card-title">บริการอำนวยความสะดวกประจำพื้นที่</h3>
+            <h3 class="card-title card-accent-bar">บริการอำนวยความสะดวกประจำพื้นที่</h3>
             <p class="card-text">ดูแลและอำนวยความสะดวกแก่ลูกบ้าน ผู้มาติดต่อ และผู้ใช้งานพื้นที่ด้วยความสุภาพ เป็นระเบียบ และพร้อมให้ความช่วยเหลือตลอดการปฏิบัติหน้าที่</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Who We Serve (4 cards) -->
-    <section class="section section-surface" id="areas" aria-labelledby="areas-title">
+    <!-- 3-Step Care Standards (Interactive Accordion, step 01 open by default) -->
+    <section class="section section-surface" id="standards" aria-labelledby="standards-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="areas-title" class="section-title">พื้นที่ที่เราพร้อมดูแล <span class="title-en">Who We Serve</span></h2>
+          <h2 id="standards-title" class="section-title accent-bar">มาตรฐานการดูแล 3 ขั้นตอนของ<span class="nowrap">อินเตอร์การ์ด</span></h2>
+          <p class="section-intro">ขั้นตอนการทำงานที่ชัดเจน เรียบง่าย และดูแลต่อเนื่องตั้งแต่วันแรกที่ติดต่อ</p>
+        </div>
+
+        <div class="accordion" data-accordion="standards">
+          <div class="accordion-item">
+            <h3 class="accordion-heading">
+              <button class="accordion-trigger" type="button" id="std-btn-1" aria-expanded="true" aria-controls="std-panel-1">
+                <span class="step-badge" aria-hidden="true">01</span>
+                <span class="accordion-label">รับฟังความต้องการและประเภทพื้นที่</span>
+                <svg class="icon accordion-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="std-panel-1" role="region" aria-labelledby="std-btn-1">
+              <p>พูดคุยทำความเข้าใจลักษณะพื้นที่และความต้องการด้านการดูแลความปลอดภัยของแต่ละแห่ง ไม่ว่าจะเป็นบ้านในโครงการ คอนโดมิเนียมและหอพัก โรงงาน หรือบ้านพักอาศัยส่วนบุคคล เพื่อวางแนวทางการดูแลที่เหมาะสมกับงบประมาณ</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-heading">
+              <button class="accordion-trigger" type="button" id="std-btn-2" aria-expanded="false" aria-controls="std-panel-2">
+                <span class="step-badge" aria-hidden="true">02</span>
+                <span class="accordion-label">จัดส่งเจ้าหน้าที่ รปภ. คุณภาพ ประจำจุดตรงเวลา</span>
+                <svg class="icon accordion-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="std-panel-2" role="region" aria-labelledby="std-btn-2" hidden>
+              <p>จัดส่งเจ้าหน้าที่รักษาความปลอดภัยที่มีคุณภาพและรักษาวินัย เข้าปฏิบัติงานตรงเวลา พร้อมดูแลความสงบเรียบร้อยและอำนวยความสะดวกให้แก่ลูกบ้านและผู้มาติดต่อด้วยความสุภาพ</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-heading">
+              <button class="accordion-trigger" type="button" id="std-btn-3" aria-expanded="false" aria-controls="std-panel-3">
+                <span class="step-badge" aria-hidden="true">03</span>
+                <span class="accordion-label">เปิดรับการติดต่อและประสานงานตลอด 24 ชั่วโมง</span>
+                <svg class="icon accordion-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="std-panel-3" role="region" aria-labelledby="std-btn-3" hidden>
+              <p>พร้อมรับฟังข้อสอบถาม การประสานงาน และการแจ้งเรื่องต่างๆ อย่างต่อเนื่องตลอด 24 ชั่วโมงทุกวัน ผ่านหมายเลข <a class="inline-tel" href="tel:0619316183">061-931-6183</a> และอีเมล <a class="inline-tel" href="mailto:p240081pukpik@gmail.com">p240081pukpik@gmail.com</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who We Serve (4 cards with pre-fill action to #contact) -->
+    <section class="section section-soft" id="areas" aria-labelledby="areas-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="areas-title" class="section-title accent-bar">พื้นที่ที่เราพร้อมดูแล</h2>
           <p class="section-intro">ครอบคลุมทั้งโครงการที่อยู่อาศัย สถานประกอบการ และบ้านพักส่วนบุคคล</p>
         </div>
 
@@ -212,6 +310,13 @@
             </span>
             <h3 class="card-title">บ้านในโครงการ / หมู่บ้านจัดสรร</h3>
             <p class="card-text">ดูแลความปลอดภัยของลูกบ้านและอำนวยความสะดวกภายในพื้นที่โครงการอย่างใกล้ชิด</p>
+            <button class="area-cta" type="button" data-select-area="บ้านในโครงการ / หมู่บ้านจัดสรร">
+              <span>สอบถามสำหรับพื้นที่นี้</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
           </article>
 
           <article class="area-card">
@@ -223,6 +328,13 @@
             </span>
             <h3 class="card-title">คอนโดมิเนียมและหอพัก</h3>
             <p class="card-text">รักษาความสงบเรียบร้อยและอำนวยความสะดวกให้แก่ผู้อยู่อาศัยและผู้มาติดต่อ</p>
+            <button class="area-cta" type="button" data-select-area="คอนโดมิเนียม / หอพัก">
+              <span>สอบถามสำหรับพื้นที่นี้</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
           </article>
 
           <article class="area-card">
@@ -233,6 +345,13 @@
             </span>
             <h3 class="card-title">โรงงานและสถานประกอบการ</h3>
             <p class="card-text">ปฏิบัติหน้าที่รักษาความปลอดภัยด้วยความมีวินัย ตรงต่อเวลา และได้มาตรฐานการทำงาน</p>
+            <button class="area-cta" type="button" data-select-area="โรงงาน / สถานประกอบการ">
+              <span>สอบถามสำหรับพื้นที่นี้</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
           </article>
 
           <article class="area-card">
@@ -243,16 +362,23 @@
             </span>
             <h3 class="card-title">บ้านพักอาศัยส่วนบุคคล</h3>
             <p class="card-text">บริการรักษาความปลอดภัยส่วนบุคคลที่เชื่อถือได้และติดต่อประสานงานได้ตลอด 24 ชั่วโมง</p>
+            <button class="area-cta" type="button" data-select-area="บ้านพักอาศัยส่วนบุคคล">
+              <span>สอบถามสำหรับพื้นที่นี้</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Why Choose Us (4 items on confident deep navy band) -->
-    <section class="section section-navy" id="why-us" aria-labelledby="why-title">
+    <!-- Why Choose Us -->
+    <section class="section section-surface" id="why-us" aria-labelledby="why-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="why-title" class="section-title section-title-light">ทำไมลูกค้าจึงเลือก อินเตอร์การ์ด <span class="title-en title-en-light">Why Choose Us</span></h2>
+          <h2 id="why-title" class="section-title accent-bar">ทำไมลูกค้าจึงเลือก <span class="nowrap">อินเตอร์การ์ด</span></h2>
         </div>
 
         <ol class="why-grid">
@@ -288,20 +414,118 @@
       </div>
     </section>
 
-    <!-- Note: Proof/Portfolio and FAQ sections are intentionally hidden in v1 pending verified owner data. -->
+    <!-- Mid-Page CTA Banner -->
+    <section class="cta-banner" aria-labelledby="cta-banner-title">
+      <div class="container cta-banner-inner">
+        <div class="cta-banner-copy">
+          <h2 id="cta-banner-title" class="cta-banner-title">สอบถามรายละเอียดและปรึกษาบริการรักษาความปลอดภัยได้ตลอด 24 ชั่วโมง</h2>
+          <p class="cta-banner-text">ยินดีให้คำปรึกษาและแจ้งรายละเอียดบริการเจ้าหน้าที่ รปภ. คุณภาพในอัตราค่าบริการรายเดือนที่คุ้มค่า สำหรับหมู่บ้านจัดสรร คอนโดมิเนียม หอพัก โรงงาน และบ้านพักอาศัย</p>
+        </div>
+        <div class="cta-banner-actions">
+          <a class="btn btn-primary" href="tel:0619316183">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>โทร 061-931-6183 (24 ชม.)</span>
+          </a>
+          <a class="btn btn-banner-outline" href="#contact">กรอกแบบฟอร์มสอบถามบริการ</a>
+          <button class="btn-link-light" type="button" data-open-line>ทัก LINE</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Note: Proof/Portfolio and customer reviews remain intentionally hidden pending verified owner data. -->
+
+    <!-- FAQ Section (Interactive Accordion) -->
+    <section class="section section-surface" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="faq-title" class="section-title accent-bar">คำถามที่พบบ่อย</h2>
+          <p class="section-intro">รวมคำตอบเบื้องต้นเกี่ยวกับบริการและช่องทางการติดต่อของอินเตอร์การ์ด</p>
+        </div>
+
+        <div class="accordion" data-accordion="faq">
+          <div class="accordion-item">
+            <h3 class="accordion-heading">
+              <button class="accordion-trigger" type="button" id="faq-btn-1" aria-expanded="false" aria-controls="faq-panel-1">
+                <span class="accordion-label">ให้บริการดูแลพื้นที่ประเภทใดบ้าง?</span>
+                <svg class="icon accordion-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1" hidden>
+              <p>บริษัทรักษาความปลอดภัย อินเตอร์การ์ด จำกัด ให้บริการรักษาความปลอดภัยและอำนวยความสะดวกครอบคลุม 4 กลุ่มพื้นที่ ได้แก่ บ้านในโครงการ (หมู่บ้านจัดสรร), คอนโดมิเนียมและหอพัก, โรงงาน และบ้านพักอาศัยส่วนบุคคล</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-heading">
+              <button class="accordion-trigger" type="button" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2">
+                <span class="accordion-label">บริษัทจดทะเบียนจัดตั้งเมื่อใด และสำนักงานตั้งอยู่ที่ใด?</span>
+                <svg class="icon accordion-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" hidden>
+              <p>บริษัทจดทะเบียนจัดตั้งเมื่อวันที่ 24 พฤศจิกายน 2555 พิกัดสำนักงานตั้งอยู่บริเวณ ซ. หมู่บ้านสยามนิเวศน์ 1 ตำบลในคลองบางปลากด อำเภอพระสมุทรเจดีย์ จังหวัดสมุทรปราการ 10290 โดยสามารถกดดูตำแหน่งที่ตั้งผ่านลิงก์ Google Maps ในส่วนติดต่อเราได้ทันที (เลขที่ตั้งฉบับเต็ม: <span class="pending-tag">[รอข้อมูลจากเจ้าของ]</span>)</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-heading">
+              <button class="accordion-trigger" type="button" id="faq-btn-3" aria-expanded="false" aria-controls="faq-panel-3">
+                <span class="accordion-label">จุดเด่นของอินเตอร์การ์ดมีอะไรบ้าง?</span>
+                <svg class="icon accordion-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" hidden>
+              <p>จุดเด่นสำคัญของเราคือเจ้าหน้าที่ รปภ. ที่มีคุณภาพ ปฏิบัติงานอย่างมีมาตรฐานและเข้างานตรงเวลา พร้อมดูแลความปลอดภัยควบคู่การอำนวยความสะดวก ในอัตราค่าบริการรายเดือนที่คุ้มค่ากว่า และสามารถติดต่อประสานงานได้ตลอด 24 ชั่วโมง</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-heading">
+              <button class="accordion-trigger" type="button" id="faq-btn-4" aria-expanded="false" aria-controls="faq-panel-4">
+                <span class="accordion-label">ติดต่อสอบถามและพูดคุยรายละเอียดได้ช่วงเวลาใดและช่องทางใดบ้าง?</span>
+                <svg class="icon accordion-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" hidden>
+              <p>สามารถติดต่อสอบถามได้ทุกวันตลอด 24 ชั่วโมง ผ่านโทรศัพท์หมายเลข <a class="inline-tel" href="tel:0619316183">061-931-6183</a>, อีเมล <a class="inline-tel" href="mailto:p240081pukpik@gmail.com">p240081pukpik@gmail.com</a> หรือกรอกแบบฟอร์มสอบถามบนหน้าเว็บไซต์นี้ สำหรับช่องทาง LINE Official อยู่ระหว่างเพิ่มข้อมูลติดต่อ (<span class="pending-tag">[รอข้อมูลจากเจ้าของ]</span>)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Contact Section -->
     <section class="section section-soft" id="contact" aria-labelledby="contact-title">
       <div class="container contact-grid">
         <div class="contact-info">
-          <h2 id="contact-title" class="section-title">ติดต่อสอบถามบริการ <span class="title-en">Contact Us</span></h2>
+          <h2 id="contact-title" class="section-title accent-bar">ติดต่อสอบถามบริการ</h2>
           <p class="section-intro">ต้องการเจ้าหน้าที่รักษาความปลอดภัยสำหรับหมู่บ้านจัดสรร คอนโดมิเนียม หอพัก โรงงาน หรือบ้านพักอาศัย ติดต่อสอบถามและพูดคุยรายละเอียดกับเราได้ตลอด 24 ชั่วโมง</p>
 
           <dl class="contact-list">
             <div class="contact-row">
               <dt>โทรศัพท์</dt>
               <dd>
-                <a class="contact-link" href="tel:0619316183">061-931-6183</a>
+                <div class="copy-row">
+                  <a class="contact-link" href="tel:0619316183">061-931-6183</a>
+                  <button class="btn-copy" type="button" data-copy="061-931-6183" aria-label="คัดลอกเบอร์โทรศัพท์ 061-931-6183">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2"/>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                    <span>คัดลอก</span>
+                  </button>
+                  <span class="copy-feedback" role="status" aria-live="polite"></span>
+                </div>
                 <span class="contact-note">ติดต่อได้ตลอด 24 ชั่วโมง</span>
               </dd>
             </div>
@@ -309,14 +533,27 @@
             <div class="contact-row">
               <dt>อีเมล</dt>
               <dd>
-                <a class="contact-link" href="mailto:p240081pukpik@gmail.com">p240081pukpik@gmail.com</a>
+                <div class="copy-row">
+                  <a class="contact-link" href="mailto:p240081pukpik@gmail.com">p240081pukpik@gmail.com</a>
+                  <button class="btn-copy" type="button" data-copy="p240081pukpik@gmail.com" aria-label="คัดลอกอีเมล p240081pukpik@gmail.com">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2"/>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                    <span>คัดลอก</span>
+                  </button>
+                  <span class="copy-feedback" role="status" aria-live="polite"></span>
+                </div>
               </dd>
             </div>
 
             <div class="contact-row">
               <dt>LINE Official / LINE ID</dt>
               <dd>
-                <span class="pending-tag">[รอข้อมูลจากเจ้าของ]</span>
+                <div class="copy-row">
+                  <span class="pending-tag">[รอข้อมูลจากเจ้าของ]</span>
+                  <button class="btn-copy" type="button" data-open-line>ดูช่องทางติดต่อแทน</button>
+                </div>
               </dd>
             </div>
 
@@ -356,13 +593,25 @@
             </div>
 
             <div class="field">
+              <label for="contact-topic">เรื่องที่ต้องการติดต่อ <span class="req" aria-hidden="true">*</span></label>
+              <select id="contact-topic" name="topic" required>
+                <option value="">-- เลือกเรื่องที่ต้องการติดต่อ --</option>
+                <option value="สอบถามอัตราค่าบริการรายเดือน">สอบถามอัตราค่าบริการรายเดือน</option>
+                <option value="ขอรายละเอียดการจัดส่งเจ้าหน้าที่ รปภ.">ขอรายละเอียดการจัดส่งเจ้าหน้าที่ รปภ.</option>
+                <option value="ปรึกษารูปแบบการดูแลพื้นที่">ปรึกษารูปแบบการดูแลพื้นที่</option>
+                <option value="อื่นๆ">อื่นๆ</option>
+              </select>
+              <p class="field-error" id="error-topic" role="alert"></p>
+            </div>
+
+            <div class="field">
               <label for="area-type">ประเภทพื้นที่ <span class="req" aria-hidden="true">*</span></label>
               <select id="area-type" name="areaType" required>
                 <option value="">-- เลือกประเภทพื้นที่ --</option>
-                <option value="บ้านในโครงการ">บ้านในโครงการ</option>
-                <option value="คอนโดมิเนียม-หอพัก">คอนโดมิเนียม-หอพัก</option>
-                <option value="โรงงาน">โรงงาน</option>
-                <option value="บ้านพักอาศัย">บ้านพักอาศัย</option>
+                <option value="บ้านในโครงการ / หมู่บ้านจัดสรร">บ้านในโครงการ / หมู่บ้านจัดสรร</option>
+                <option value="คอนโดมิเนียม / หอพัก">คอนโดมิเนียม / หอพัก</option>
+                <option value="โรงงาน / สถานประกอบการ">โรงงาน / สถานประกอบการ</option>
+                <option value="บ้านพักอาศัยส่วนบุคคล">บ้านพักอาศัยส่วนบุคคล</option>
                 <option value="อื่นๆ">อื่นๆ</option>
               </select>
               <p class="field-error" id="error-areaType" role="alert"></p>
@@ -371,6 +620,14 @@
             <div class="field">
               <label for="contact-details">รายละเอียดเพิ่มเติมที่ต้องการสอบถาม</label>
               <textarea id="contact-details" name="details" rows="4" placeholder="ระบุสถานที่ตั้ง จำนวนจุดประจำการ หรือช่วงเวลาที่สะดวกให้ติดต่อกลับ"></textarea>
+            </div>
+
+            <div class="field field-consent">
+              <label class="consent-label" for="pdpa-consent">
+                <input id="pdpa-consent" name="pdpaConsent" type="checkbox" required>
+                <span>ข้าพเจ้ายินยอมให้บริษัทรักษาความปลอดภัย อินเตอร์การ์ด จำกัด ใช้ข้อมูลที่กรอกในแบบฟอร์มนี้เพื่อการติดต่อกลับและให้ข้อมูลเกี่ยวกับบริการเท่านั้น <span class="req" aria-hidden="true">*</span></span>
+              </label>
+              <p class="field-error" id="error-pdpaConsent" role="alert"></p>
             </div>
 
             <button class="btn btn-primary btn-block" type="submit" id="submit-btn">ส่งข้อมูลเพื่อสอบถามบริการ</button>
@@ -401,6 +658,29 @@
       <a class="footer-top" href="#top">กลับขึ้นด้านบน</a>
     </div>
   </footer>
+
+  <!-- Floating Quick-Action Bar (Desktop right / Mobile bottom) -->
+  <aside class="quick-bar" aria-label="ปุ่มติดต่อด่วน">
+    <a class="quick-btn quick-btn-primary" href="tel:0619316183">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span>โทร 24 ชม.</span>
+    </a>
+    <a class="quick-btn" href="#contact">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+      </svg>
+      <span>สอบถามฟรี</span>
+    </a>
+    <button class="quick-btn" type="button" data-open-line>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      <span>ทัก LINE</span>
+    </button>
+  </aside>
 
   <!-- Native accessible dialog for pending LINE contact -->
   <dialog class="line-dialog" id="line-dialog" aria-labelledby="line-dialog-title">
