@@ -2,6 +2,31 @@
 const FORM_ENDPOINT = "";
 const OWNER_EMAIL = "p240081pukpik@gmail.com";
 const OWNER_PHONE = "0619316183";
+const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+document.documentElement.classList.add("js-ready");
+
+// Header scroll depth & reading progress bar
+const siteHeader = document.querySelector(".site-header");
+if (siteHeader) {
+  let scrollTicking = false;
+  const updateScrollCue = () => {
+    scrollTicking = false;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    siteHeader.style.setProperty("--scroll-progress", progress.toFixed(4));
+    siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
+  };
+  const onScroll = () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(updateScrollCue);
+    }
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  updateScrollCue();
+}
 
 // Mobile navigation toggle
 const menuToggle = document.querySelector(".menu-toggle");
@@ -64,16 +89,36 @@ if (navLinks.length && spySections.length && "IntersectionObserver" in window) {
   spySections.forEach((section) => observer.observe(section));
 }
 
-// Interactive Accordions (#standards & #faq)
+// Interactive Accordions (#standards & #faq) with smooth grid-row transitions
 document.querySelectorAll(".accordion").forEach((group) => {
   const triggers = [...group.querySelectorAll(".accordion-trigger")];
   triggers.forEach((trigger) => {
+    const panelId = trigger.getAttribute("aria-controls");
+    const panel = panelId ? document.getElementById(panelId) : null;
+    if (panel && !panel.hidden) {
+      panel.classList.add("is-open");
+    }
+
     trigger.addEventListener("click", () => {
       const expanded = trigger.getAttribute("aria-expanded") === "true";
-      const panelId = trigger.getAttribute("aria-controls");
-      const panel = panelId ? document.getElementById(panelId) : null;
       trigger.setAttribute("aria-expanded", String(!expanded));
-      if (panel) panel.hidden = expanded;
+      if (!panel) return;
+
+      window.clearTimeout(panel._closeTimer);
+      if (expanded) {
+        panel.classList.remove("is-open");
+        if (reducedMotionQuery.matches) {
+          panel.hidden = true;
+        } else {
+          panel._closeTimer = window.setTimeout(() => {
+            if (!panel.classList.contains("is-open")) panel.hidden = true;
+          }, 250);
+        }
+      } else {
+        panel.hidden = false;
+        void panel.offsetHeight;
+        panel.classList.add("is-open");
+      }
     });
   });
 });
@@ -89,17 +134,20 @@ document.querySelectorAll("[data-select-area]").forEach((btn) => {
     if (areaSelect && value) {
       areaSelect.value = value;
       setFieldError(areaSelect, "");
+      areaSelect.classList.remove("is-prefilled");
+      void areaSelect.offsetWidth;
+      areaSelect.classList.add("is-prefilled");
     }
     if (contactSection) {
-      contactSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      contactSection.scrollIntoView({ behavior: reducedMotionQuery.matches ? "auto" : "smooth", block: "start" });
     }
     if (contactNameInput) {
-      window.setTimeout(() => contactNameInput.focus({ preventScroll: true }), 450);
+      window.setTimeout(() => contactNameInput.focus({ preventScroll: true }), reducedMotionQuery.matches ? 50 : 450);
     }
   });
 });
 
-// Copy-to-Clipboard with textarea fallback
+// Copy-to-Clipboard with textarea fallback & button state confirmation
 document.querySelectorAll("[data-copy]").forEach((btn) => {
   btn.addEventListener("click", async () => {
     const text = btn.getAttribute("data-copy") || "";
@@ -131,12 +179,17 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
       }
     }
 
+    window.clearTimeout(btn._copyTimer);
+    btn.classList.toggle("is-copied", ok);
+
     if (feedback) {
       feedback.textContent = ok ? "คัดลอกแล้ว" : "คัดลอกไม่สำเร็จ กรุณาคัดลอกด้วยตนเอง";
-      window.setTimeout(() => {
-        feedback.textContent = "";
-      }, 2400);
     }
+
+    btn._copyTimer = window.setTimeout(() => {
+      btn.classList.remove("is-copied");
+      if (feedback) feedback.textContent = "";
+    }, 2400);
   });
 });
 
@@ -246,7 +299,12 @@ if (form && statusBox && submitBtn) {
 
     if (!validate()) {
       const firstInvalid = form.querySelector('[aria-invalid="true"]');
-      if (firstInvalid) firstInvalid.focus();
+      if (firstInvalid) {
+        firstInvalid.classList.remove("is-shaking");
+        void firstInvalid.offsetWidth;
+        firstInvalid.classList.add("is-shaking");
+        firstInvalid.focus();
+      }
       return;
     }
 
