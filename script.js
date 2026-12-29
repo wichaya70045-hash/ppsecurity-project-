@@ -45,21 +45,47 @@ if (heroSection && "IntersectionObserver" in window) {
 // Progressive Scroll Reveal across all 10 lower sections
 const revealEls = [...document.querySelectorAll("[data-reveal]")];
 
-function revealElement(el) {
+function finishReveal(el) {
+  if (el.classList.contains("is-reveal-done")) return;
+  el.classList.add("is-reveal-done");
+  el.style.removeProperty("--reveal-delay");
+}
+
+function revealElement(el, immediate = false) {
+  if (immediate) {
+    el.classList.add("is-revealed", "is-reveal-done");
+    el.style.removeProperty("--reveal-delay");
+    return;
+  }
+  if (el.classList.contains("is-revealed")) return;
   el.classList.add("is-revealed");
+
+  const delay = parseInt(el.getAttribute("data-reveal-delay") || "0", 10) || 0;
+  const duration = window.innerWidth <= 960 ? 380 : 480;
+  const onEnd = (event) => {
+    if (event.target === el && (event.propertyName === "transform" || event.propertyName === "opacity")) {
+      el.removeEventListener("transitionend", onEnd);
+      finishReveal(el);
+    }
+  };
+  el.addEventListener("transitionend", onEnd);
+  window.setTimeout(() => {
+    el.removeEventListener("transitionend", onEnd);
+    finishReveal(el);
+  }, delay + duration + 80);
 }
 
 function revealAllImmediately() {
   document.documentElement.classList.remove("motion-ready");
-  revealEls.forEach(revealElement);
+  revealEls.forEach((el) => revealElement(el, true));
 }
 
 function revealInsideSelector(hash) {
   if (!hash || !hash.startsWith("#") || hash.length < 2) return;
   const target = document.querySelector(hash);
   if (!target) return;
-  if (target.hasAttribute("data-reveal")) revealElement(target);
-  target.querySelectorAll("[data-reveal]").forEach(revealElement);
+  if (target.hasAttribute("data-reveal")) revealElement(target, true);
+  target.querySelectorAll("[data-reveal]").forEach((el) => revealElement(el, true));
 }
 
 if (revealEls.length && "IntersectionObserver" in window && !reducedMotionQuery.matches) {
@@ -74,7 +100,7 @@ if (revealEls.length && "IntersectionObserver" in window && !reducedMotionQuery.
   const initialCut = window.innerHeight * 0.96;
   revealEls.forEach((el) => {
     if (el.getBoundingClientRect().top <= initialCut) {
-      revealElement(el);
+      revealElement(el, true);
     }
   });
 

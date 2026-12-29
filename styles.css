@@ -2239,17 +2239,20 @@ html.js-ready .accordion-panel:not(.is-open) > p {
   }
 
   /* 3. Progressive Scroll Reveal (visible by default without html.js.motion-ready) */
-  html.js.motion-ready [data-reveal] {
+  html.js.motion-ready [data-reveal]:not(.is-revealed) {
     opacity: 0;
     transform: translateY(var(--reveal-dist));
-    transition: opacity var(--dur-reveal) var(--ease-authority) var(--reveal-delay, 0ms), transform var(--dur-reveal) var(--ease-authority) var(--reveal-delay, 0ms);
   }
 
-  html.js.motion-ready [data-reveal="scale"] {
+  html.js.motion-ready [data-reveal="scale"]:not(.is-revealed) {
     transform: translateY(var(--reveal-dist)) scale(0.985);
   }
 
-  html.js.motion-ready [data-reveal].is-revealed {
+  html.js.motion-ready [data-reveal]:not(.is-reveal-done):not(:hover) {
+    transition: opacity var(--dur-reveal) var(--ease-authority) var(--reveal-delay, 0ms), transform var(--dur-reveal) var(--ease-authority) var(--reveal-delay, 0ms);
+  }
+
+  :where(html.js.motion-ready [data-reveal].is-revealed) {
     opacity: 1;
     transform: none;
   }
@@ -2322,7 +2325,8 @@ html.js-ready .accordion-panel:not(.is-open) > p {
 
 /* 1241px–1440px (covers 1280x800 and 1366x768): +36.5px clear gap at 1280x800 */
 @media (max-width: 1440px) and (min-width: 1241px) {
-  .container {
+  main .container,
+  .site-footer .container {
     width: min(100% - 2rem, 1020px);
   }
 
@@ -2339,9 +2343,10 @@ html.js-ready .accordion-panel:not(.is-open) > p {
   }
 }
 
-/* 1025px–1240px: Symmetric >= 80px margins + slim flush edge rail <= 66px */
+/* 1025px–1240px: Symmetric >= 80px margins + slim flush edge rail <= 66px (header stays full-width) */
 @media (max-width: 1240px) and (min-width: 1025px) {
-  .container {
+  main .container,
+  .site-footer .container {
     width: min(100% - 10rem, 1000px);
   }
 
@@ -2360,14 +2365,53 @@ html.js-ready .accordion-panel:not(.is-open) > p {
   }
 }
 
-/* Header Action Swap <= 1120px: keep live Phone button, hide pending LINE button */
-@media (max-width: 1120px) {
+/* Header Action Swap <= 1220px: keep live Phone button, hide pending LINE button */
+@media (max-width: 1220px) {
   .btn-header-line {
+    display: none;
+  }
+
+  .header-inner {
+    gap: 0.75rem;
+  }
+
+  .nav-list {
+    gap: 0.65rem;
+  }
+}
+
+/* <= 1120px: hide brand subtitle to keep header spacious & 2-col Why grid */
+@media (max-width: 1120px) {
+  .brand-sub {
     display: none;
   }
 
   .why-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* <= 1060px (covers 1025, 1024, 961px): compact header call label & nav rhythm */
+@media (max-width: 1060px) {
+  .call-label-full {
+    display: none;
+  }
+
+  .call-label-short {
+    display: inline;
+  }
+
+  .brand-name {
+    font-size: 0.98rem;
+  }
+
+  .nav-list {
+    gap: 0.55rem;
+  }
+
+  .nav-list a {
+    font-size: 0.87rem;
+    padding: 0.45rem 0.2rem;
   }
 }
 
@@ -2732,6 +2776,22 @@ html.js-ready .accordion-panel:not(.is-open) > p {
     transform: none !important;
   }
 
+  .service-card-dark:hover,
+  .service-card-dark:hover .service-icon-dark,
+  .stepper-card:hover,
+  .pain-row:hover .pain-num,
+  .why-item:hover,
+  .careers-box:hover,
+  .about-photo-plate:hover img,
+  .area-tab:not(.is-active):hover,
+  .area-visual:hover img,
+  .quick-btn:hover .icon,
+  .editorial-call-link:hover .icon,
+  .area-cta:hover .icon,
+  .area-cta:focus-visible .icon {
+    transform: none !important;
+  }
+
   .btn,
   .btn-copy,
   .quick-btn,
@@ -2739,6 +2799,10 @@ html.js-ready .accordion-panel:not(.is-open) > p {
   .area-tab,
   .chip-btn,
   .form-chip,
+  .service-card-dark,
+  .stepper-card,
+  .careers-box,
+  .pain-row,
   .accordion-item,
   .planner-summary,
   .planner-summary-list dd {
