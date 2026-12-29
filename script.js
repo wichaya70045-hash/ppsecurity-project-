@@ -4,7 +4,7 @@ const OWNER_EMAIL = "p240081pukpik@gmail.com";
 const OWNER_PHONE = "0619316183";
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-document.documentElement.classList.add("js-ready");
+document.documentElement.classList.add("js", "js-ready");
 
 // Header scroll depth & reading progress bar
 const siteHeader = document.querySelector(".site-header");
@@ -26,6 +26,150 @@ if (siteHeader) {
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll, { passive: true });
   updateScrollCue();
+}
+
+// Pause Hero living accents when Hero scrolls offscreen
+const heroSection = document.querySelector(".hero");
+if (heroSection && "IntersectionObserver" in window) {
+  const heroObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        heroSection.classList.toggle("is-hero-paused", !entry.isIntersecting);
+      });
+    },
+    { threshold: 0.05 }
+  );
+  heroObserver.observe(heroSection);
+}
+
+// Progressive Scroll Reveal across all 10 lower sections
+const revealEls = [...document.querySelectorAll("[data-reveal]")];
+
+function revealElement(el) {
+  el.classList.add("is-revealed");
+}
+
+function revealAllImmediately() {
+  document.documentElement.classList.remove("motion-ready");
+  revealEls.forEach(revealElement);
+}
+
+function revealInsideSelector(hash) {
+  if (!hash || !hash.startsWith("#") || hash.length < 2) return;
+  const target = document.querySelector(hash);
+  if (!target) return;
+  if (target.hasAttribute("data-reveal")) revealElement(target);
+  target.querySelectorAll("[data-reveal]").forEach(revealElement);
+}
+
+if (revealEls.length && "IntersectionObserver" in window && !reducedMotionQuery.matches) {
+  revealEls.forEach((el) => {
+    const delay = el.getAttribute("data-reveal-delay");
+    if (delay) el.style.setProperty("--reveal-delay", `${delay}ms`);
+  });
+
+  document.documentElement.classList.add("motion-ready");
+
+  // Immediately reveal elements already above or within initial viewport
+  const initialCut = window.innerHeight * 0.96;
+  revealEls.forEach((el) => {
+    if (el.getBoundingClientRect().top <= initialCut) {
+      revealElement(el);
+    }
+  });
+
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          revealElement(entry.target);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: window.innerWidth <= 960 ? 0.06 : 0.12, rootMargin: "0px 0px -8% 0px" }
+  );
+
+  revealEls.forEach((el) => {
+    if (!el.classList.contains("is-revealed")) {
+      revealObserver.observe(el);
+    }
+  });
+
+  // Ensure anchor jumps always reveal their target immediately
+  if (window.location.hash) revealInsideSelector(window.location.hash);
+  window.addEventListener("hashchange", () => revealInsideSelector(window.location.hash));
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", () => revealInsideSelector(anchor.getAttribute("href")));
+  });
+}
+
+// Stat Count-up (once per page load, skipped when reduced motion is enabled)
+const statBand = document.querySelector(".stat-band");
+const countEls = [...document.querySelectorAll("[data-count-to]")];
+let statsCounted = false;
+
+function runStatCountUp() {
+  if (statsCounted || reducedMotionQuery.matches) return;
+  statsCounted = true;
+
+  const heroExtraDelay = window.scrollY < 40 && window.innerWidth > 640 ? 420 : 0;
+
+  countEls.forEach((el) => {
+    const target = parseInt(el.getAttribute("data-count-to") || "0", 10);
+    const duration = parseInt(el.getAttribute("data-count-duration") || "800", 10);
+    const delay = parseInt(el.getAttribute("data-count-delay") || "0", 10) + heroExtraDelay;
+    const easingType = el.getAttribute("data-count-easing") || "cubic";
+    const valueWrap = el.closest(".stat-value");
+
+    if (!target) return;
+    el.textContent = "0";
+
+    window.setTimeout(() => {
+      if (reducedMotionQuery.matches) {
+        el.textContent = String(target);
+        return;
+      }
+      const start = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = easingType === "quad" ? 1 - Math.pow(1 - t, 2) : 1 - Math.pow(1 - t, 3);
+        el.textContent = String(Math.round(eased * target));
+        if (t < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          el.textContent = String(target);
+          if (valueWrap) valueWrap.classList.add("is-counted");
+        }
+      };
+      window.requestAnimationFrame(step);
+    }, delay);
+  });
+}
+
+if (statBand && countEls.length && "IntersectionObserver" in window && !reducedMotionQuery.matches) {
+  const statObserver = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        runStatCountUp();
+        statObserver.disconnect();
+      }
+    },
+    { threshold: 0.35, rootMargin: "0px 0px -36px 0px" }
+  );
+  statObserver.observe(statBand);
+}
+
+// React immediately if user switches OS reduced-motion setting mid-session
+if (typeof reducedMotionQuery.addEventListener === "function") {
+  reducedMotionQuery.addEventListener("change", (event) => {
+    if (event.matches) {
+      revealAllImmediately();
+      countEls.forEach((el) => {
+        el.textContent = el.getAttribute("data-count-to") || el.textContent;
+      });
+    }
+  });
 }
 
 // Mobile navigation toggle
@@ -105,7 +249,11 @@ if (areaTabs.length && areaPanels.length) {
     areaPanels.forEach((panel) => {
       const match = panel.getAttribute("data-area-panel") === targetKey;
       panel.hidden = !match;
-      panel.classList.toggle("is-active", match);
+      panel.classList.remove("is-active");
+      if (match) {
+        void panel.offsetWidth;
+        panel.classList.add("is-active");
+      }
     });
     if (moveFocus) tab.focus();
   };
@@ -163,6 +311,7 @@ function syncChipsForSelect(selectEl) {
 }
 
 function scrollToContactAndFocus() {
+  revealInsideSelector("#contact");
   if (contactSection) {
     contactSection.scrollIntoView({ behavior: reducedMotionQuery.matches ? "auto" : "smooth", block: "start" });
   }
@@ -217,34 +366,62 @@ document.querySelectorAll("[data-select-topic]").forEach((btn) => {
   });
 });
 
-// Interactive Preliminary Guard Planner (#planner)
+// Interactive Preliminary Guard Planner (#planner) with summary ack & changed-row highlight
 const plannerState = {
   area: "บ้านในโครงการ / หมู่บ้านจัดสรร",
   posts: "1 จุดประจำการ",
   shift: "ดูแลตลอด 24 ชั่วโมง",
 };
 
-const summaryAreaEl = document.querySelector("#summary-area");
-const summaryPostsEl = document.querySelector("#summary-posts");
-const summaryShiftEl = document.querySelector("#summary-shift");
+const plannerSummaryBox = document.querySelector("#planner-summary");
+const summaryMap = {
+  area: document.querySelector("#summary-area"),
+  posts: document.querySelector("#summary-posts"),
+  shift: document.querySelector("#summary-shift"),
+};
 const applyPlanBtn = document.querySelector("#apply-plan-btn");
+
+function pulseSummaryFeedback(changedEl) {
+  if (plannerSummaryBox) {
+    window.clearTimeout(plannerSummaryBox._ackTimer);
+    plannerSummaryBox.classList.remove("is-updated");
+    void plannerSummaryBox.offsetWidth;
+    plannerSummaryBox.classList.add("is-updated");
+    plannerSummaryBox._ackTimer = window.setTimeout(() => {
+      plannerSummaryBox.classList.remove("is-updated");
+    }, reducedMotionQuery.matches ? 220 : 440);
+  }
+  if (changedEl) {
+    window.clearTimeout(changedEl._flashTimer);
+    changedEl.classList.remove("is-value-updated");
+    void changedEl.offsetWidth;
+    changedEl.classList.add("is-value-updated");
+    changedEl._flashTimer = window.setTimeout(() => {
+      changedEl.classList.remove("is-value-updated");
+    }, reducedMotionQuery.matches ? 240 : 560);
+  }
+}
 
 document.querySelectorAll("[data-planner-group]").forEach((group) => {
   const key = group.getAttribute("data-planner-group");
   const buttons = [...group.querySelectorAll(".chip-btn")];
   buttons.forEach((btn) => {
     btn.addEventListener("click", () => {
+      const nextVal = btn.getAttribute("data-value") || "";
+      const changed = Boolean(key && key in plannerState && nextVal && plannerState[key] !== nextVal);
+
       buttons.forEach((b) => {
         const selected = b === btn;
         b.classList.toggle("is-selected", selected);
         b.setAttribute("aria-pressed", String(selected));
       });
-      if (key && key in plannerState) {
-        plannerState[key] = btn.getAttribute("data-value") || plannerState[key];
+
+      if (changed) {
+        plannerState[key] = nextVal;
+        const targetEl = summaryMap[key];
+        if (targetEl) targetEl.textContent = nextVal;
+        pulseSummaryFeedback(targetEl);
       }
-      if (summaryAreaEl) summaryAreaEl.textContent = plannerState.area;
-      if (summaryPostsEl) summaryPostsEl.textContent = plannerState.posts;
-      if (summaryShiftEl) summaryShiftEl.textContent = plannerState.shift;
     });
   });
 });
@@ -483,8 +660,8 @@ if (form && statusBox && submitBtn) {
       );
 
       statusBox.innerHTML = `
-        <h4>โหมดทดสอบ: ยังไม่ได้เชื่อมต่อระบบรับข้อมูล</h4>
-        <p>ยังไม่ได้ตั้งค่า Google Sheets / Apps Script Web App URL ข้อมูลจึงยังไม่ถูกบันทึกเข้าระบบจริง กรุณาส่งต่อทางโทรศัพท์หรืออีเมลด้านล่างแทน</p>
+        <h4>โหมดทดสอบ: ระบบรับข้อความอัตโนมัติกำลังเตรียมเปิดใช้งาน</h4>
+        <p>ข้อมูลที่กรอกยังไม่ถูกบันทึกเข้าระบบจริง กรุณากดโทรหรือส่งต่อรายละเอียดทางอีเมลด้านล่างเพื่อติดต่อทีมงานได้ทันที</p>
         <div class="form-status-summary">
           <strong>ชื่อผู้ติดต่อ:</strong> ${escapeHtml(payload.name)}<br>
           <strong>ช่องทางติดต่อกลับ:</strong> ${escapeHtml(payload.channel)}<br>
