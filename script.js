@@ -89,7 +89,196 @@ if (navLinks.length && spySections.length && "IntersectionObserver" in window) {
   spySections.forEach((section) => observer.observe(section));
 }
 
-// Interactive Accordions (#standards & #faq) with smooth grid-row transitions
+// Photo-Led Interactive Area Tabs (mouse + keyboard Arrow navigation)
+const areaTabs = [...document.querySelectorAll("[data-area-tab]")];
+const areaPanels = [...document.querySelectorAll("[data-area-panel]")];
+
+if (areaTabs.length && areaPanels.length) {
+  const activateTab = (tab, moveFocus = false) => {
+    const targetKey = tab.getAttribute("data-area-tab");
+    areaTabs.forEach((item) => {
+      const selected = item === tab;
+      item.classList.toggle("is-active", selected);
+      item.setAttribute("aria-selected", String(selected));
+      item.tabIndex = selected ? 0 : -1;
+    });
+    areaPanels.forEach((panel) => {
+      const match = panel.getAttribute("data-area-panel") === targetKey;
+      panel.hidden = !match;
+      panel.classList.toggle("is-active", match);
+    });
+    if (moveFocus) tab.focus();
+  };
+
+  areaTabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activateTab(tab));
+    tab.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        activateTab(areaTabs[(index + 1) % areaTabs.length], true);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        activateTab(areaTabs[(index - 1 + areaTabs.length) % areaTabs.length], true);
+      }
+    });
+  });
+}
+
+// Helper to flash pre-filled fields and sync form quick chips
+const form = document.querySelector("#inquiry-form");
+const statusBox = document.querySelector("#form-status");
+const submitBtn = document.querySelector("#submit-btn");
+const areaSelect = document.querySelector("#area-type");
+const topicSelect = document.querySelector("#contact-topic");
+const detailsTextarea = document.querySelector("#contact-details");
+const contactNameInput = document.querySelector("#contact-name");
+const contactSection = document.querySelector("#contact");
+
+function setFieldError(field, message) {
+  if (!field) return;
+  const errorEl = document.querySelector(`#error-${field.name}`);
+  if (message) {
+    field.setAttribute("aria-invalid", "true");
+    if (errorEl) errorEl.textContent = message;
+  } else {
+    field.removeAttribute("aria-invalid");
+    if (errorEl) errorEl.textContent = "";
+  }
+}
+
+function flashField(el) {
+  if (!el) return;
+  el.classList.remove("is-prefilled");
+  void el.offsetWidth;
+  el.classList.add("is-prefilled");
+}
+
+function syncChipsForSelect(selectEl) {
+  if (!selectEl) return;
+  const group = document.querySelector(`[data-sync-select="${selectEl.id}"]`);
+  if (!group) return;
+  group.querySelectorAll("[data-chip-value]").forEach((chip) => {
+    chip.classList.toggle("is-selected", chip.getAttribute("data-chip-value") === selectEl.value);
+  });
+}
+
+function scrollToContactAndFocus() {
+  if (contactSection) {
+    contactSection.scrollIntoView({ behavior: reducedMotionQuery.matches ? "auto" : "smooth", block: "start" });
+  }
+  if (contactNameInput) {
+    window.setTimeout(() => contactNameInput.focus({ preventScroll: true }), reducedMotionQuery.matches ? 50 : 450);
+  }
+}
+
+// Sync clickable form chips with underlying <select> controls
+document.querySelectorAll("[data-sync-select]").forEach((group) => {
+  const selectId = group.getAttribute("data-sync-select");
+  const selectEl = selectId ? document.getElementById(selectId) : null;
+  if (!selectEl) return;
+
+  group.querySelectorAll("[data-chip-value]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      selectEl.value = chip.getAttribute("data-chip-value") || "";
+      setFieldError(selectEl, "");
+      syncChipsForSelect(selectEl);
+      flashField(selectEl);
+    });
+  });
+
+  selectEl.addEventListener("change", () => syncChipsForSelect(selectEl));
+});
+
+// Pre-fill #area-type when clicking area showcase CTA
+document.querySelectorAll("[data-select-area]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const value = btn.getAttribute("data-select-area");
+    if (areaSelect && value) {
+      areaSelect.value = value;
+      setFieldError(areaSelect, "");
+      syncChipsForSelect(areaSelect);
+      flashField(areaSelect);
+    }
+    scrollToContactAndFocus();
+  });
+});
+
+// Pre-fill #contact-topic when clicking careers CTA
+document.querySelectorAll("[data-select-topic]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const value = btn.getAttribute("data-select-topic");
+    if (topicSelect && value) {
+      topicSelect.value = value;
+      setFieldError(topicSelect, "");
+      syncChipsForSelect(topicSelect);
+      flashField(topicSelect);
+    }
+    scrollToContactAndFocus();
+  });
+});
+
+// Interactive Preliminary Guard Planner (#planner)
+const plannerState = {
+  area: "บ้านในโครงการ / หมู่บ้านจัดสรร",
+  posts: "1 จุดประจำการ",
+  shift: "ดูแลตลอด 24 ชั่วโมง",
+};
+
+const summaryAreaEl = document.querySelector("#summary-area");
+const summaryPostsEl = document.querySelector("#summary-posts");
+const summaryShiftEl = document.querySelector("#summary-shift");
+const applyPlanBtn = document.querySelector("#apply-plan-btn");
+
+document.querySelectorAll("[data-planner-group]").forEach((group) => {
+  const key = group.getAttribute("data-planner-group");
+  const buttons = [...group.querySelectorAll(".chip-btn")];
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      buttons.forEach((b) => {
+        const selected = b === btn;
+        b.classList.toggle("is-selected", selected);
+        b.setAttribute("aria-pressed", String(selected));
+      });
+      if (key && key in plannerState) {
+        plannerState[key] = btn.getAttribute("data-value") || plannerState[key];
+      }
+      if (summaryAreaEl) summaryAreaEl.textContent = plannerState.area;
+      if (summaryPostsEl) summaryPostsEl.textContent = plannerState.posts;
+      if (summaryShiftEl) summaryShiftEl.textContent = plannerState.shift;
+    });
+  });
+});
+
+if (applyPlanBtn) {
+  applyPlanBtn.addEventListener("click", () => {
+    if (topicSelect) {
+      topicSelect.value = "ขอรายละเอียดการจัดส่งเจ้าหน้าที่ รปภ.";
+      setFieldError(topicSelect, "");
+      syncChipsForSelect(topicSelect);
+      flashField(topicSelect);
+    }
+    if (areaSelect) {
+      areaSelect.value = plannerState.area;
+      setFieldError(areaSelect, "");
+      syncChipsForSelect(areaSelect);
+      flashField(areaSelect);
+    }
+    if (detailsTextarea) {
+      detailsTextarea.value = `สรุปเบื้องต้นจากหน้าเว็บ: พื้นที่ ${plannerState.area}, จำนวน ${plannerState.posts}, ช่วงเวลา ${plannerState.shift}`;
+      flashField(detailsTextarea);
+    }
+    scrollToContactAndFocus();
+  });
+}
+
+// 1-Page Executive Company Profile Print / Save PDF
+document.querySelectorAll("[data-print-profile]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    window.print();
+  });
+});
+
+// Interactive Accordions (#faq) with smooth grid-row transitions
 document.querySelectorAll(".accordion").forEach((group) => {
   const triggers = [...group.querySelectorAll(".accordion-trigger")];
   triggers.forEach((trigger) => {
@@ -120,30 +309,6 @@ document.querySelectorAll(".accordion").forEach((group) => {
         panel.classList.add("is-open");
       }
     });
-  });
-});
-
-// Pre-fill #area-type and focus #contact-name when clicking an area card CTA
-const areaSelect = document.querySelector("#area-type");
-const contactNameInput = document.querySelector("#contact-name");
-const contactSection = document.querySelector("#contact");
-
-document.querySelectorAll("[data-select-area]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const value = btn.getAttribute("data-select-area");
-    if (areaSelect && value) {
-      areaSelect.value = value;
-      setFieldError(areaSelect, "");
-      areaSelect.classList.remove("is-prefilled");
-      void areaSelect.offsetWidth;
-      areaSelect.classList.add("is-prefilled");
-    }
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: reducedMotionQuery.matches ? "auto" : "smooth", block: "start" });
-    }
-    if (contactNameInput) {
-      window.setTimeout(() => contactNameInput.focus({ preventScroll: true }), reducedMotionQuery.matches ? 50 : 450);
-    }
   });
 });
 
@@ -216,22 +381,6 @@ if (lineDialog) {
 }
 
 // Inquiry form validation & honest test-mode fallback when endpoint is unset
-const form = document.querySelector("#inquiry-form");
-const statusBox = document.querySelector("#form-status");
-const submitBtn = document.querySelector("#submit-btn");
-
-function setFieldError(field, message) {
-  if (!field) return;
-  const errorEl = document.querySelector(`#error-${field.name}`);
-  if (message) {
-    field.setAttribute("aria-invalid", "true");
-    if (errorEl) errorEl.textContent = message;
-  } else {
-    field.removeAttribute("aria-invalid");
-    if (errorEl) errorEl.textContent = "";
-  }
-}
-
 function escapeHtml(text) {
   const div = document.createElement("div");
   div.textContent = text;
@@ -350,7 +499,7 @@ if (form && statusBox && submitBtn) {
         </div>
       `;
       statusBox.hidden = false;
-      statusBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      statusBox.scrollIntoView({ behavior: reducedMotionQuery.matches ? "auto" : "smooth", block: "nearest" });
       return;
     }
 
@@ -372,6 +521,8 @@ if (form && statusBox && submitBtn) {
       `;
       statusBox.hidden = false;
       form.reset();
+      syncChipsForSelect(topicSelect);
+      syncChipsForSelect(areaSelect);
     } catch {
       statusBox.classList.add("is-error");
       statusBox.innerHTML = `
